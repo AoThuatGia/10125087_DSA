@@ -37,8 +37,8 @@ using System;
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 Console.InputEncoding = System.Text.Encoding.UTF8;
 
-Console.WriteLine("1. Bài cũ: Tìm kiếm trong dãy số");
-Console.WriteLine("2. Bài cũ: Quản lý sinh viên bằng BST");
+Console.WriteLine("1. Bài 1: Tìm kiếm trong dãy số");
+Console.WriteLine("2. Bài 2: Quản lý sinh viên bằng BST");
 Console.WriteLine("5. Bài 5: Tìm kiếm trong dãy số");
 Console.WriteLine("6. Bài 6: Quản lý sinh viên bằng cây nhị phân tìm kiếm");
 Console.Write("Chọn bài: ");
