@@ -3,141 +3,150 @@ using System;
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 Console.InputEncoding = System.Text.Encoding.UTF8;
 
-Console.WriteLine("1. Tìm kiếm trong dãy số");
-Console.WriteLine("2. Quản lý sinh viên bằng cây nhị phân tìm kiếm");
+Console.WriteLine("1. Bài cũ: Tìm kiếm trong dãy số");
+Console.WriteLine("2. Bài cũ: Quản lý sinh viên bằng BST");
+Console.WriteLine("5. Bài 5: Tìm kiếm trong dãy số");
+Console.WriteLine("6. Bài 6: Quản lý sinh viên bằng cây nhị phân tìm kiếm");
 Console.Write("Chọn bài: ");
-int choice = int.Parse(Console.ReadLine()!);
+int luaChon = int.Parse(Console.ReadLine()!);
 
-if (choice == 1)
+if (luaChon == 1 || luaChon == 5)
 {
     Console.Write("Số phần tử: ");
-    int n = int.Parse(Console.ReadLine()!);
-    int[] numbers = new int[n];
-    for (int i = 0; i < n; i++)
+    int soLuongPhanTu = int.Parse(Console.ReadLine()!);
+    int[] daySo = new int[soLuongPhanTu];
+    for (int i = 0; i < soLuongPhanTu; i++)
     {
         Console.Write($"arr[{i}] = ");
-        numbers[i] = int.Parse(Console.ReadLine()!);
+        daySo[i] = int.Parse(Console.ReadLine()!);
     }
 
     Console.Write("Nhập X cần tìm: ");
-    int x = int.Parse(Console.ReadLine()!);
-    int position = -1;
-    for (int i = 0; i < numbers.Length; i++)
+    int giaTriCanTim = int.Parse(Console.ReadLine()!);
+    int viTri = -1;
+    for (int i = 0; i < daySo.Length; i++)
     {
-        if (numbers[i] == x)
+        if (daySo[i] == giaTriCanTim)
         {
-            position = i;
+            viTri = i;
             break;
         }
     }
 
-    Console.WriteLine(position == -1
+    Console.WriteLine(viTri == -1
         ? "Linear Search: Không tìm thấy X"
-        : $"Linear Search: Tìm thấy tại vị trí {position}");
+        : $"Linear Search: Tìm thấy tại vị trí {viTri}");
 
-    Array.Sort(numbers);
-    int left = 0, right = numbers.Length - 1;
-    position = -1;
-    while (left <= right)
+    Array.Sort(daySo);
+    int dau = 0, cuoi = daySo.Length - 1;
+    viTri = -1;
+    while (dau <= cuoi)
     {
-        int middle = (left + right) / 2;
-        if (numbers[middle] == x)
+        int giua = (dau + cuoi) / 2;
+        if (daySo[giua] == giaTriCanTim)
         {
-            position = middle;
+            viTri = giua;
             break;
         }
-        if (numbers[middle] < x) left = middle + 1;
-        else right = middle - 1;
+        if (daySo[giua] < giaTriCanTim) dau = giua + 1;
+        else cuoi = giua - 1;
     }
 
-    Console.WriteLine($"Dãy sau khi sắp xếp: {string.Join(" ", numbers)}");
-    Console.WriteLine(position == -1
+    Console.WriteLine($"Dãy sau khi sắp xếp: {string.Join(" ", daySo)}");
+    Console.WriteLine(viTri == -1
         ? "Binary Search: Không tìm thấy X"
-        : $"Binary Search: Tìm thấy tại vị trí {position} trong dãy đã sắp xếp");
+        : $"Binary Search: Tìm thấy tại vị trí {viTri} trong dãy đã sắp xếp");
 }
-else if (choice == 2)
+else if (luaChon == 2 || luaChon == 6)
 {
     Console.Write("Số sinh viên: ");
-    int n = int.Parse(Console.ReadLine()!);
-    Student[] students = new Student[n];
-    StudentNode? root = null;
+    int soLuongSinhVien = int.Parse(Console.ReadLine()!);
+    SinhVien[] danhSachSinhVien = new SinhVien[soLuongSinhVien];
+    NutSinhVien? gocCay = null;
 
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < soLuongSinhVien; i++)
     {
         Console.WriteLine($"Sinh viên {i + 1}");
-        Console.Write("Mã sinh viên: ");
-        students[i].MaSV = int.Parse(Console.ReadLine()!);
+        int maSinhVien;
+        do
+        {
+            Console.Write("Mã sinh viên: ");
+            maSinhVien = int.Parse(Console.ReadLine()!);
+            if (TimSinhVienTheoMa(gocCay, maSinhVien) != null)
+                Console.WriteLine("Mã sinh viên đã tồn tại, vui lòng nhập mã khác.");
+        } while (TimSinhVienTheoMa(gocCay, maSinhVien) != null);
+        danhSachSinhVien[i].MaSV = maSinhVien;
         Console.Write("Tên: ");
-        students[i].Ten = Console.ReadLine()!;
+        danhSachSinhVien[i].HoTen = Console.ReadLine()!;
         Console.Write("Ngày sinh: ");
-        students[i].NgaySinh = Console.ReadLine()!;
+        danhSachSinhVien[i].NgaySinh = Console.ReadLine()!;
         Console.Write("Quê quán: ");
-        students[i].QueQuan = Console.ReadLine()!;
+        danhSachSinhVien[i].QueQuan = Console.ReadLine()!;
         Console.Write("Lớp: ");
-        students[i].Lop = Console.ReadLine()!;
+        danhSachSinhVien[i].Lop = Console.ReadLine()!;
         Console.Write("Điểm TB: ");
-        students[i].DiemTB = double.Parse(Console.ReadLine()!);
+        danhSachSinhVien[i].DiemTB = double.Parse(Console.ReadLine()!);
 
-        root = Insert(root, students[i]);
+        gocCay = ChenSinhVienVaoCay(gocCay, danhSachSinhVien[i]);
     }
 
     Console.WriteLine("\nSinh viên có ĐiểmTB > 7:");
-    foreach (Student student in students)
+    foreach (SinhVien sinhVien in danhSachSinhVien)
     {
-        if (student.DiemTB > 7) PrintStudent(student);
+        if (sinhVien.DiemTB > 7) InThongTinSinhVien(sinhVien);
     }
 
     Console.WriteLine("\nDanh sách theo mã sinh viên tăng dần:");
-    PrintInOrder(root);
+    DuyetCayTheoMaTangDan(gocCay);
 
     Console.Write("\nNhập mã sinh viên cần tìm: ");
-    int id = int.Parse(Console.ReadLine()!);
-    StudentNode? result = Find(root, id);
-    if (result == null) Console.WriteLine("Không tìm thấy sinh viên");
-    else PrintStudent(result.Student);
+    int maSinhVienCanTim = int.Parse(Console.ReadLine()!);
+    NutSinhVien? ketQuaTimKiem = TimSinhVienTheoMa(gocCay, maSinhVienCanTim);
+    if (ketQuaTimKiem == null) Console.WriteLine("Không tìm thấy sinh viên");
+    else InThongTinSinhVien(ketQuaTimKiem.SinhVien);
 }
 
-static StudentNode Insert(StudentNode? node, Student student)
+static NutSinhVien ChenSinhVienVaoCay(NutSinhVien? nut, SinhVien sinhVien)
 {
-    if (node == null) return new StudentNode(student);
-    if (student.MaSV < node.Student.MaSV) node.Left = Insert(node.Left, student);
-    else if (student.MaSV > node.Student.MaSV) node.Right = Insert(node.Right, student);
-    return node;
+    if (nut == null) return new NutSinhVien(sinhVien);
+    if (sinhVien.MaSV < nut.SinhVien.MaSV) nut.NutTrai = ChenSinhVienVaoCay(nut.NutTrai, sinhVien);
+    else if (sinhVien.MaSV > nut.SinhVien.MaSV) nut.NutPhai = ChenSinhVienVaoCay(nut.NutPhai, sinhVien);
+    return nut;
 }
 
-static StudentNode? Find(StudentNode? node, int id)
+static NutSinhVien? TimSinhVienTheoMa(NutSinhVien? nut, int maSinhVienCanTim)
 {
-    if (node == null || node.Student.MaSV == id) return node;
-    return id < node.Student.MaSV ? Find(node.Left, id) : Find(node.Right, id);
+    if (nut == null || nut.SinhVien.MaSV == maSinhVienCanTim) return nut;
+    return maSinhVienCanTim < nut.SinhVien.MaSV ? TimSinhVienTheoMa(nut.NutTrai, maSinhVienCanTim) : TimSinhVienTheoMa(nut.NutPhai, maSinhVienCanTim);
 }
 
-static void PrintInOrder(StudentNode? node)
+static void DuyetCayTheoMaTangDan(NutSinhVien? nut)
 {
-    if (node == null) return;
-    PrintInOrder(node.Left);
-    PrintStudent(node.Student);
-    PrintInOrder(node.Right);
+    if (nut == null) return;
+    DuyetCayTheoMaTangDan(nut.NutTrai);
+    InThongTinSinhVien(nut.SinhVien);
+    DuyetCayTheoMaTangDan(nut.NutPhai);
 }
 
-static void PrintStudent(Student student)
+static void InThongTinSinhVien(SinhVien sinhVien)
 {
-    Console.WriteLine($"{student.MaSV} | {student.Ten} | {student.NgaySinh} | " +
-                      $"{student.QueQuan} | {student.Lop} | {student.DiemTB}");
+    Console.WriteLine($"{sinhVien.MaSV} | {sinhVien.HoTen} | {sinhVien.NgaySinh} | " +
+                      $"{sinhVien.QueQuan} | {sinhVien.Lop} | {sinhVien.DiemTB}");
 }
 
-struct Student
+struct SinhVien
 {
     public int MaSV;
-    public string Ten;
+    public string HoTen;
     public string NgaySinh;
     public string QueQuan;
     public string Lop;
     public double DiemTB;
 }
 
-class StudentNode(Student student)
+class NutSinhVien(SinhVien sinhVien)
 {
-    public Student Student = student;
-    public StudentNode? Left;
-    public StudentNode? Right;
+    public SinhVien SinhVien = sinhVien;
+    public NutSinhVien? NutTrai;
+    public NutSinhVien? NutPhai;
 }
